@@ -3,420 +3,326 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Amulya Amarlapudi – .NET Developer</title>
-  <meta name="claude:search"
-    content="Personal portfolio website laid out like a classic resume. Shows a .NET and Django backend developer's summary, experience at Accenture and Uzvis Services, projects, skills, certifications and contact details in a two-column page with a sidebar. Similar to a CV or online resume template.">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amulya Amarlapudi — .NET Developer</title>
+  <meta name="description"
+    content="Amulya Amarlapudi is a .NET developer building and supporting enterprise and government web platforms with C#, ASP.NET, Django REST, SQL Server and PostgreSQL.">
+  <meta name="author" content="Amulya Amarlapudi">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Amulya Amarlapudi — .NET Developer">
+  <meta property="og:description"
+    content="Amulya Amarlapudi is a .NET developer building and supporting enterprise and government web platforms with C#, ASP.NET, Django REST, SQL Server and PostgreSQL.">
+  <meta property="og:site_name" content="Amulya Amarlapudi">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <!-- Set the theme before first paint to avoid a flash of the wrong colors. -->
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      // "dark" or "light" is a saved choice; anything else (nothing, or a stray value) follows the system.
+      if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    } catch (e) { }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
-  <style>
-    :root {
-      --bg: #eef1f5;
-      --paper: #fff;
-      --side: #1f2d4a;
-      --side-text: #e6ebf5;
-      --ink: #1c2230;
-      --muted: #586177;
-      --line: #d9dee8;
-      --accent: #2b5fd9;
-      --chip: #eaf0ff;
-      box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px)
-    }
-
-    @media (prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --bg: #0f131b;
-        --paper: #171c27;
-        --side: #111a2e;
-        --side-text: #dfe6f5;
-        --ink: #e8ebf2;
-        --muted: #9aa4b8;
-        --line: #2a3243;
-        --accent: #7ea4ff;
-        --chip: #222c44
-      }
-    }
-
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0f131b;
-      --paper: #171c27;
-      --side: #111a2e;
-      --side-text: #dfe6f5;
-      --ink: #e8ebf2;
-      --muted: #9aa4b8;
-      --line: #2a3243;
-      --accent: #7ea4ff;
-      --chip: #222c44
-    }
-
-    * {
-      box-sizing: border-box
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px)
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font: 400 16px/1.6 "Public Sans", system-ui, sans-serif
-    }
-
-    .page {
-      max-width: 980px;
-      margin: 32px auto;
-      background: var(--paper);
-      display: grid;
-      grid-template-columns: 290px 1fr;
-      box-shadow: 0 2px 24px rgba(20, 30, 60, .12)
-    }
-
-    aside {
-      background: var(--side);
-      color: var(--side-text);
-      padding: 40px 28px
-    }
-
-    main {
-      padding: 44px 44px 48px
-    }
-
-    h1 {
-      font: 600 2.3rem/1.1 Newsreader, Georgia, serif;
-      margin: 0 0 4px
-    }
-
-    .role {
-      color: var(--accent);
-      font-weight: 600;
-      margin: 0 0 24px
-    }
-
-    h2 {
-      font: 600 1.35rem/1.2 Newsreader, Georgia, serif;
-      margin: 36px 0 14px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--line)
-    }
-
-    main h2:first-of-type {
-      margin-top: 0
-    }
-
-    aside h2 {
-      font-size: 1.1rem;
-      color: #fff;
-      border-bottom: 1px solid rgba(255, 255, 255, .25);
-      margin: 30px 0 12px
-    }
-
-    aside h2:first-of-type {
-      margin-top: 0
-    }
-
-    .photo {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .12);
-      display: grid;
-      place-items: center;
-      font: 600 2.6rem Newsreader, serif;
-      margin-bottom: 22px
-    }
-
-    aside ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: .93rem
-    }
-
-    aside li {
-      margin: 6px 0
-    }
-
-    aside a {
-      color: inherit
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px
-    }
-
-    .skills span {
-      background: rgba(255, 255, 255, .12);
-      border-radius: 4px;
-      padding: 2px 9px;
-      font-size: .85rem
-    }
-
-    .job,
-    .proj {
-      margin-bottom: 22px
-    }
-
-    .head {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap
-    }
-
-    .head h3 {
-      margin: 0;
-      font-size: 1.02rem;
-      font-weight: 600
-    }
-
-    .when {
-      color: var(--muted);
-      font-size: .9rem
-    }
-
-    .org {
-      color: var(--muted);
-      margin: 0 0 6px;
-      font-size: .93rem
-    }
-
-    main ul {
-      margin: 6px 0 0;
-      padding-left: 20px
-    }
-
-    main li {
-      margin: 4px 0
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px
-    }
-
-    .tags span {
-      background: var(--chip);
-      color: var(--accent);
-      border-radius: 4px;
-      padding: 1px 8px;
-      font-size: .82rem;
-      font-weight: 500
-    }
-
-    .todo {
-      color: var(--muted);
-      font-style: italic
-    }
-
-    a:focus-visible,
-    button:focus-visible {
-      outline: 3px solid var(--accent);
-      outline-offset: 2px
-    }
-
-    @media (max-width:760px) {
-      .page {
-        grid-template-columns: 1fr;
-        margin: 0
-      }
-
-      main {
-        padding: 30px 22px
-      }
-
-      aside {
-        padding: 30px 22px
-      }
-    }
-
-    @media print {
-      body {
-        background: #fff
-      }
-
-      .page {
-        box-shadow: none;
-        margin: 0
-      }
-    }
-
-    .skills-group {
-      margin: 0 0 12px
-    }
-
-    .skills-group b {
-      display: block;
-      font-size: .8rem;
-      font-weight: 600;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      opacity: .75;
-      margin-bottom: 5px
-    }
-  </style>
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
-<body>
-  <div class="page">
-    <aside>
-      <!-- <div class="photo" aria-hidden="true">A</div> -->
-      <img class="photo" src="photo.jpeg" alt="Amulya Amarlapudi" style="object-fit:cover">
-      <h2>Contact</h2>
-      <ul>
-        <li><a href="mailto:amulya48417@gmail.com">amulya48417@gmail.com</a></li>
-        <li>Khammam, Telangana, India</li>
-        <li><a href="https://linkedin.com/in/amulya-amarlapudi" target="_blank"
-            rel="noopener">linkedin.com/in/amulya-amarlapudi</a></li>
+<body class="flex min-h-screen flex-col">
+  <a href="#main"
+    class="skip-link sr-only z-50 rounded-full bg-zinc-900 px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 dark:bg-white dark:text-zinc-900">Skip
+    to content</a>
+
+  <header role="banner"
+    class="sticky top-0 z-40 border-b border-zinc-200/70 bg-white/80 backdrop-blur-md dark:border-zinc-800/70 dark:bg-zinc-950/80">
+    <div class="wrap flex h-16 items-center gap-3">
+      <a href="index.html"
+        class="group mr-auto flex items-center gap-2.5 font-semibold tracking-tight text-zinc-900 md:mr-0 dark:text-white">
+        <img src="assets/img/favicon.svg" alt="" class="size-8 rounded-lg transition group-hover:rotate-6" width="32"
+          height="32">
+        <span>Amulya Amarlapudi</span>
+      </a>
+      <nav aria-label="Main" class="mx-auto hidden md:block">
+        <ul class="flex items-center gap-0.5">
+          <li><a class="nav-link" href="index.html" aria-current="page">About</a></li>
+          <li><a class="nav-link" href="experience.html">Experience</a></li>
+          <li><a class="nav-link" href="projects.html">Projects</a></li>
+          <li><a class="nav-link" href="resume.html">Resume</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" class="icon-btn w-auto gap-2 px-3 text-xs" data-palette-open
+          aria-label="Search pages, Ctrl K">
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg><span class="kbd hidden sm:inline" data-kbd>Ctrl K</span>
+        </button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle dark mode" aria-pressed="false">
+          <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg><svg class="size-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn group md:hidden" data-menu-toggle aria-controls="mobile-menu"
+          aria-expanded="false" aria-label="Open menu">
+          <span class="group-aria-expanded:hidden"><svg class="size-4" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg></span>
+          <svg class="hidden size-4 group-aria-expanded:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" aria-label="Mobile" class="border-t border-zinc-200 md:hidden dark:border-zinc-800" hidden>
+      <ul class="wrap grid gap-1 py-3">
+        <li><a class="nav-link block !rounded-xl !px-4 !py-3 !text-base" href="index.html" aria-current="page">About</a>
+        </li>
+        <li><a class="nav-link block !rounded-xl !px-4 !py-3 !text-base" href="experience.html">Experience</a></li>
+        <li><a class="nav-link block !rounded-xl !px-4 !py-3 !text-base" href="projects.html">Projects</a></li>
+        <li><a class="nav-link block !rounded-xl !px-4 !py-3 !text-base" href="resume.html">Resume</a></li>
+        <li><a class="nav-link block !rounded-xl !px-4 !py-3 !text-base" href="contact.html">Contact</a></li>
       </ul>
-      <h2>Technical Skills</h2>
-      <div class="skills-group"><b>Languages</b>
-        <div class="skills">
-          <span>C#</span><span>Python</span><span>C</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
-        </div>
-      </div>
-      <div class="skills-group"><b>Frameworks</b>
-        <div class="skills"><span>ASP.NET Core</span><span>ASP.NET Web Forms</span><span>Membership API</span><span>EF
-            Core</span><span>Django</span><span>Django REST</span><span>Web
-            API</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>Pandas</span><span>NumPy</span>
-        </div>
-      </div>
-      <div class="skills-group"><b>Databases</b>
-        <div class="skills"><span>SQL
-            Server</span><span>PostgreSQL</span><span>MySQL</span><span>Oracle</span><span>Redis</span></div>
-      </div>
-      <div class="skills-group"><b>Cloud &amp; DevOps</b>
-        <div class="skills"><span>Git</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Google
-            Cloud</span><span>IIS</span><span>Linux deployment</span><span>Elasticsearch</span></div>
-      </div>
-      <div class="skills-group"><b>Tools</b>
-        <div class="skills"><span>Visual Studio</span><span>VS
-            Code</span><span>SSMS</span><span>pgAdmin</span><span>ServiceNow</span></div>
-      </div>
-      <div class="skills-group"><b>Operational support</b>
-        <div class="skills"><span>SOPs</span><span>Runbooks</span><span>Error notifications</span><span>Workflow
-            automation</span><span>JWT auth</span><span>Stored procedures</span></div>
-      </div>
-      <h2>Education</h2>
-      <ul>
-        <li><strong>B.Tech, Computer Science and Engineering</strong><br>Malla Reddy Engineering College for Women,
-          Hyderabad<br>Aug 2019 – May 2023<br>CGPA: 8.65/10</li>
-      </ul>
-      <h2>Certifications</h2>
-      <ul>
-        <li>Microsoft Getting Started with ASP.NET Core (Coursera)</li>
-        <li>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</li>
-        <li>Microsoft Power BI Data Analyst Associate (PL-300)</li>
-        <li>Advanced English Proficiency – Pearson MePro Level 10</li>
-      </ul>
-    </aside>
+    </nav>
+  </header>
 
-    <main>
-      <h1>Amulya Amarlapudi</h1>
-      <p class="role">.NET Developer</p>
+  <main id="main">
+    <section class="wrap pt-16 pb-20 sm:pt-24">
+      <div class="grid items-center gap-10 md:grid-cols-[1fr_auto]">
+        <div class="reveal">
+          <p
+            class="inline-flex items-center gap-2 rounded-full border border-accent-500/30 bg-accent-50 px-3 py-1 text-xs font-medium text-accent-800 dark:bg-accent-900/30 dark:text-accent-300">
+            <span class="relative flex size-2"><span
+                class="absolute inline-flex size-full animate-ping rounded-full bg-accent-500 opacity-60 motion-reduce:hidden"></span><span
+                class="relative inline-flex size-2 rounded-full bg-accent-500"></span></span>
+            Sr. Backend Developer at Uzvis Services
+          </p>
+          <h1
+            class="mt-6 max-w-2xl text-4xl font-bold tracking-tight text-balance text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
+            Hi, I'm Amulya. I build dependable web platforms with .NET & Python.</h1>
+          <p class="muted mt-6 max-w-xl text-lg leading-relaxed">Software Engineer with 3+ years of experience building
+            and supporting enterprise web applications using .NET, C#, Python, and modern database technologies.
+            Passionate about designing scalable backend solutions, optimizing application performance, and writing
+            clean, maintainable code. Experienced in enterprise systems, legacy application modernization, and
+            production support, with a strong focus on delivering efficient and reliable software.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="resume.html" class="btn btn-primary group">View Resume <svg
+                class="size-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></a>
+            <a href="contact.html" class="btn btn-secondary">Get in touch</a>
+          </div>
+        </div>
+        <div class="reveal relative mx-auto md:mx-0">
+          <div
+            class="absolute -inset-4 -z-10 rounded-full bg-gradient-to-tr from-accent-300/40 to-transparent blur-2xl dark:from-accent-700/30">
+          </div>
+          <div class="size-44 overflow-hidden rounded-full ring-1 ring-zinc-900/10 sm:size-56 dark:ring-white/10">
+            <img style="object-fit:cover;object-position:50% 14%;transform:scale(1.1);transform-origin:50% 18%"
+              src="assets/img/photo.jpeg" alt="Portrait of Amulya Amarlapudi" width="971" height="1299"
+              class="h-full w-full">
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <h2>Summary</h2>
-      <p>.NET Application Developer with 3+ years of experience building and supporting enterprise web applications
-        using C#, ASP.NET Core, Entity Framework, JavaScript, SQL Server and PostgreSQL, with experience in Python
-        alongside .NET. Experienced in maintaining legacy government platforms across ASP.NET Web Forms and Django REST,
-        with deployments on both IIS and Linux. Skilled in LLD-driven development, performance optimization, debugging
-        and Agile delivery, with a strong focus on clean code, database efficiency and production support.</p>
+    <section class="wrap pb-20" aria-labelledby="now-title">
+      <div class="card reveal grid gap-8 md:grid-cols-[200px_1fr]">
+        <div>
+          <p class="eyebrow">/now</p>
+          <h2 id="now-title" class="mt-2 text-xl font-semibold text-zinc-900 dark:text-white">What I'm doing now</h2>
+        </div>
+        <dl class="grid gap-x-8 gap-y-5 sm:grid-cols-2">
+          <div>
+            <dt class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Working on</dt>
+            <dd class="mt-1 text-sm">Developing and enhancing OneERP Power, an ERP solution replacing legacy SAP
+              workflows for electricity utilities, focusing on Extended Warehouse Management (EWM).</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Main stack</dt>
+            <dd class="mt-1 text-sm">React, JavaScript, Python, FastAPI, PostgreSQL, Git and Docker.</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Deploying to</dt>
+            <dd class="mt-1 text-sm">Docker-based Linux container environments, using Docker Compose and automated CI
+              pipelines.</dd>
+          </div>
+          <div>
+            <dt class="font-mono text-xs text-zinc-500 dark:text-zinc-400">Delivery process</dt>
+            <dd class="mt-1 text-sm">Git feature branches, Pull Requests, peer code reviews, and automated CI.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-      <h2>Experience</h2>
-      <div class="job">
-        <div class="head">
-          <h3>Sr. Backend Developer</h3><span class="when">April 2026 – Present</span>
+    <section class="wrap pb-24" aria-label="Highlights">
+      <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div class="card reveal">
+          <dt class="muted text-sm">Years of experience</dt>
+          <dd class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">3+</dd>
         </div>
-        <p class="org">Uzvis Services · Vijayawada, India</p>
-        <ul>
-          <li>Maintained a legacy ASP.NET Web Forms app and a Django REST API for government workflows.</li>
-          <li>Built a Locked Users admin module with stored-procedure listing, pagination, search and account unlock.
-          </li>
-          <li>Diagnosed authorization issues across both stacks, tracing JWT errors, auth layers and role mappings.</li>
-          <li>Replaced hardcoded business logic with data-driven approaches, reducing deployments and improving
-            maintainability.</li>
-          <li>Resolved environment and config gaps across SQL Server, PostgreSQL, Redis and Elasticsearch environments.
-          </li>
-          <li>Deployed and maintained apps on both IIS (Windows) and Linux servers using Git.</li>
-          <li>Currently developing and enhancing features for OneERP Power, an ERP solution designed to replace legacy
-            SAP workflows for electricity utilities, working across the React frontend and FastAPI backend.</li>
-          <li>Built backend form definitions and frontend screens for Extended Warehouse Management (EWM).</li>
-          <li>Delivered changes through Git feature branches, peer code review and automated CI on a shared product
-            codebase.</li>
-        </ul>
-        <div class="tags"><span>C#</span><span>SQL
-            Server</span><span>Django</span><span>PostgreSQL</span><span>Redis</span><span>Elasticsearch</span><span>IIS</span><span>Linux</span><span>Git</span>
+        <!-- <div class="card reveal">
+          <dt class="muted text-sm">Employees using the interfaces I built</dt>
+          <dd class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">1,000+</dd>
+        </div> -->
+        <div class="card reveal">
+          <dt class="muted text-sm">Microsoft credentials</dt>
+          <dd class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">3</dd>
         </div>
-      </div>
-      <div class="job">
-        <div class="head">
-          <h3>Packaged App Development Associate</h3><span class="when">Aug 2023 – Feb 2026</span>
+        <div class="card reveal">
+          <dt class="muted text-sm">B.Tech CGPA</dt>
+          <dd class="mt-2 text-3xl font-bold tracking-tight text-zinc-900 dark:text-white">8.65</dd>
         </div>
-        <p class="org">Accenture · Hyderabad, India</p>
-        <ul>
-          <li>Contributed to project planning, estimation and risk evaluation across the SDLC.</li>
-          <li>Developed and enhanced backend components using C#/.NET and designed web modules with ASP.NET.</li>
-          <li>Optimized SQL Server stored procedures, functions and queries to improve performance.</li>
-          <li>Conducted unit and functional testing, validated QA/TEST environments and resolved production issues.</li>
-          <li>Fixed vulnerabilities found with SonarQube to maintain code quality and security compliance.</li>
-          <li>Automated workflows, approval processes and error notifications to improve monitoring and efficiency.</li>
-          <li>Worked with Agile teams, updated JIRA/ServiceNow and maintained SOPs and runbooks for incident management.
-          </li>
-          <li>Built responsive web interfaces and reporting components supporting 1,000+ employees.</li>
-        </ul>
-        <div class="tags">
-          <span>ASP.NET</span><span>C#</span><span>SSMS</span><span>SonarQube</span><span>JIRA</span><span>ServiceNow</span>
-        </div>
-      </div>
+      </dl>
+    </section>
 
-      <h2>Projects</h2>
-      <div class="proj">
-        <div class="head">
-          <h3>Prediction of Stock Market Trends (ML)</h3>
+    <section class="wrap pb-24">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="h-section mt-2">Things I've built</h2>
         </div>
-        <ul>
-          <li>Built ML/DL models (Linear Regression, Random Forest, LSTM, CNN) to forecast stock trends, reaching 87%
-            prediction accuracy.</li>
-          <li>Used Pandas, NumPy, Scikit-Learn, TensorFlow and Keras for preprocessing and training, with
-            Matplotlib/Seaborn for visualization.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>Scikit-Learn</span></div>
+        <a href="projects.html"
+          class="group inline-flex items-center gap-1.5 text-sm font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white">All
+          projects<svg class="size-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></a>
       </div>
-      <div class="proj">
-        <div class="head">
-          <h3>Educational Certificate Validation (Blockchain)</h3>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <article class="card reveal flex flex-col overflow-hidden !p-0">
+          <div class="relative h-36 overflow-hidden" style="background:linear-gradient(135deg,#1e293b,#6366f1)"
+            aria-hidden="true">
+            <div
+              class="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(255_255_255/.25)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.25)_1px,transparent_1px)] [background-size:24px_24px]">
+            </div><span class="absolute bottom-4 left-5 font-mono text-sm font-medium text-white/90">stock-trends</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">Prediction of Stock Market Trends</h3>
+            <p class="muted mt-2 text-sm leading-relaxed">ML and deep-learning models (Linear Regression, Random Forest,
+              LSTM, CNN) that forecast stock trends, using Pandas, NumPy, Scikit-Learn, TensorFlow and Keras.</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+              <li class="chip">Python</li>
+              <li class="chip">TensorFlow</li>
+              <li class="chip">Keras</li>
+              <li class="chip">Scikit-Learn</li>
+            </ul>
+            <p class="muted mt-auto pt-5 font-mono text-xs">87% prediction accuracy</p>
+          </div>
+        </article>
+        <article class="card reveal flex flex-col overflow-hidden !p-0">
+          <div class="relative h-36 overflow-hidden" style="background:linear-gradient(135deg,#0f766e,#2dd4bf)"
+            aria-hidden="true">
+            <div
+              class="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(255_255_255/.25)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.25)_1px,transparent_1px)] [background-size:24px_24px]">
+            </div><span
+              class="absolute bottom-4 left-5 font-mono text-sm font-medium text-white/90">cert-validation</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">Educational Certificate Validation</h3>
+            <p class="muted mt-2 text-sm leading-relaxed">A blockchain solution that stops certificate forgery with
+              SHA-256 hashing and Ethereum smart contracts, with IPFS for decentralized storage and transparent
+              verification.</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+              <li class="chip">Python</li>
+              <li class="chip">Solidity</li>
+              <li class="chip">Web3.js</li>
+              <li class="chip">IPFS</li>
+            </ul>
+            <p class="muted mt-auto pt-5 font-mono text-xs">95% validation accuracy</p>
+          </div>
+        </article>
+        <article class="card reveal flex flex-col overflow-hidden !p-0">
+          <div class="relative h-36 overflow-hidden" style="background:linear-gradient(135deg,#7c2d12,#fb923c)"
+            aria-hidden="true">
+            <div
+              class="absolute inset-0 opacity-30 [background-image:linear-gradient(rgb(255_255_255/.25)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.25)_1px,transparent_1px)] [background-size:24px_24px]">
+            </div><span
+              class="absolute bottom-4 left-5 font-mono text-sm font-medium text-white/90">churn-analysis</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="text-lg font-semibold text-zinc-900 dark:text-white">Telecom Customer Churn Analysis</h3>
+            <p class="muted mt-2 text-sm leading-relaxed">Analysis of 7,000+ customer records with Python and SQL, using
+              feature engineering and statistical modeling, plus interactive Power BI dashboards built with DAX to spot
+              high-risk segments.</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+              <li class="chip">Python</li>
+              <li class="chip">SQL</li>
+              <li class="chip">Power BI</li>
+            </ul>
+            <p class="muted mt-auto pt-5 font-mono text-xs">82% churn prediction accuracy</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap pb-24">
+      <div
+        class="reveal relative overflow-hidden rounded-3xl bg-zinc-900 px-8 py-14 text-center sm:px-16 dark:bg-zinc-900 dark:ring-1 dark:ring-zinc-800">
+        <div class="absolute inset-0 bg-[radial-gradient(60%_80%_at_50%_0%,rgb(45_212_191/.25),transparent)]"
+          aria-hidden="true"></div>
+        <h2 class="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">Let's build something reliable.
+        </h2>
+        <p class="relative mx-auto mt-4 max-w-lg text-zinc-300">Get in touch about backend and .NET roles, or have a
+          look at my experience for the full story.</p>
+        <div class="relative mt-8 flex flex-wrap justify-center gap-3">
+          <a href="contact.html" class="btn bg-white text-zinc-900 hover:bg-accent-300">Start a conversation</a>
+          <a href="experience.html" class="btn border border-white/25 text-white hover:border-white">See my
+            experience</a>
         </div>
-        <ul>
-          <li>Designed a blockchain solution using SHA-256 hashing and Ethereum smart contracts to prevent certificate
-            forgery, reaching 95% validation accuracy.</li>
-          <li>Integrated Python, Solidity, Web3.js and IPFS for decentralized storage and transparent certificate
-            verification.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>Solidity</span><span>Web3.js</span><span>IPFS</span></div>
       </div>
-      <div class="proj">
-        <div class="head">
-          <h3>Telecom Customer Churn Analysis</h3>
-        </div>
-        <ul>
-          <li>Analyzed 7,000+ customer records with Python and SQL, using feature engineering and statistical modeling
-            to reach 82% churn prediction accuracy.</li>
-          <li>Built interactive Power BI dashboards with DAX to highlight high-risk segments and support targeted
-            retention strategies.</li>
-        </ul>
-        <div class="tags"><span>Python</span><span>SQL</span><span>Power BI</span></div>
+    </section>
+  </main>
+
+  <footer role="contentinfo" class="mt-auto border-t border-zinc-200 dark:border-zinc-800">
+    <div class="wrap flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <p class="text-sm font-medium text-zinc-900 dark:text-white">Amulya Amarlapudi</p>
+        <p class="muted mt-1 text-sm">Sr. Backend Developer · Telangana, India</p>
+        <p class="muted mt-3 text-xs">Press <span class="kbd" data-kbd>Ctrl K</span> to jump to any page.</p>
       </div>
-    </main>
-  </div>
+      <div class="flex flex-col gap-4 sm:items-end">
+        <ul class="flex gap-2" aria-label="Social links">
+          <li><a class="icon-btn" href="https://github.com/amulya-amarlapudi" aria-label="GitHub" target="_blank"
+              rel="noopener noreferrer"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z" />
+              </svg></a></li>
+          <li><a class="icon-btn" href="https://www.linkedin.com/in/amulya-amarlapudi-921679191" aria-label="LinkedIn"
+              target="_blank" rel="noopener noreferrer"><svg class="size-4" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
+                <path
+                  d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z" />
+              </svg></a></li>
+
+          <li><a class="icon-btn" href="mailto:amulya48417@gmail.com" aria-label="Email" target="_blank"
+              rel="noopener noreferrer"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" />
+              </svg></a></li>
+        </ul>
+        <p class="muted text-xs">© <span data-year>2026</span> Amulya Amarlapudi.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/main.js"></script>
 </body>
 
 </html>
