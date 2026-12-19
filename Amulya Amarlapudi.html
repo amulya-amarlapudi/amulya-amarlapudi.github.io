@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Amulya Amarlapudi – .NET Developer</title>
+  <meta name="claude:search"
+    content="Personal portfolio website laid out like a classic resume. Shows a .NET and Django backend developer's summary, experience at Accenture and Uzvis Services, projects, skills, certifications and contact details in a two-column page with a sidebar. Similar to a CV or online resume template.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --bg: #eef1f5;
+      --paper: #fff;
+      --side: #1f2d4a;
+      --side-text: #e6ebf5;
+      --ink: #1c2230;
+      --muted: #586177;
+      --line: #d9dee8;
+      --accent: #2b5fd9;
+      --chip: #eaf0ff;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #0f131b;
+        --paper: #171c27;
+        --side: #111a2e;
+        --side-text: #dfe6f5;
+        --ink: #e8ebf2;
+        --muted: #9aa4b8;
+        --line: #2a3243;
+        --accent: #7ea4ff;
+        --chip: #222c44
+      }
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0f131b;
+      --paper: #171c27;
+      --side: #111a2e;
+      --side-text: #dfe6f5;
+      --ink: #e8ebf2;
+      --muted: #9aa4b8;
+      --line: #2a3243;
+      --accent: #7ea4ff;
+      --chip: #222c44
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 16px/1.6 "Public Sans", system-ui, sans-serif
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 32px auto;
+      background: var(--paper);
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      box-shadow: 0 2px 24px rgba(20, 30, 60, .12)
+    }
+
+    aside {
+      background: var(--side);
+      color: var(--side-text);
+      padding: 40px 28px
+    }
+
+    main {
+      padding: 44px 44px 48px
+    }
+
+    h1 {
+      font: 600 2.3rem/1.1 Newsreader, Georgia, serif;
+      margin: 0 0 4px
+    }
+
+    .role {
+      color: var(--accent);
+      font-weight: 600;
+      margin: 0 0 24px
+    }
+
+    h2 {
+      font: 600 1.35rem/1.2 Newsreader, Georgia, serif;
+      margin: 36px 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--line)
+    }
+
+    main h2:first-of-type {
+      margin-top: 0
+    }
+
+    aside h2 {
+      font-size: 1.1rem;
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, .25);
+      margin: 30px 0 12px
+    }
+
+    aside h2:first-of-type {
+      margin-top: 0
+    }
+
+    .photo {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .12);
+      display: grid;
+      place-items: center;
+      font: 600 2.6rem Newsreader, serif;
+      margin-bottom: 22px
+    }
+
+    aside ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: .93rem
+    }
+
+    aside li {
+      margin: 6px 0
+    }
+
+    aside a {
+      color: inherit
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px
+    }
+
+    .skills span {
+      background: rgba(255, 255, 255, .12);
+      border-radius: 4px;
+      padding: 2px 9px;
+      font-size: .85rem
+    }
+
+    .job,
+    .proj {
+      margin-bottom: 22px
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    .head h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 600
+    }
+
+    .when {
+      color: var(--muted);
+      font-size: .9rem
+    }
+
+    .org {
+      color: var(--muted);
+      margin: 0 0 6px;
+      font-size: .93rem
+    }
+
+    main ul {
+      margin: 6px 0 0;
+      padding-left: 20px
+    }
+
+    main li {
+      margin: 4px 0
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px
+    }
+
+    .tags span {
+      background: var(--chip);
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 1px 8px;
+      font-size: .82rem;
+      font-weight: 500
+    }
+
+    .todo {
+      color: var(--muted);
+      font-style: italic
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px
+    }
+
+    @media (max-width:760px) {
+      .page {
+        grid-template-columns: 1fr;
+        margin: 0
+      }
+
+      main {
+        padding: 30px 22px
+      }
+
+      aside {
+        padding: 30px 22px
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff
+      }
+
+      .page {
+        box-shadow: none;
+        margin: 0
+      }
+    }
+
+    .skills-group {
+      margin: 0 0 12px
+    }
+
+    .skills-group b {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      opacity: .75;
+      margin-bottom: 5px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+    <aside>
+      <div class="photo" aria-hidden="true">A</div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:amulya48417@gmail.com">amulya48417@gmail.com</a></li>
+        <li>Khammam, Telangana, India</li>
+        <li><a href="https://linkedin.com/in/amulya-amarlapudi" target="_blank"
+            rel="noopener">linkedin.com/in/amulya-amarlapudi</a></li>
+      </ul>
+      <h2>Technical Skills</h2>
+      <div class="skills-group"><b>Languages</b>
+        <div class="skills">
+          <span>C#</span><span>Python</span><span>C</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span>
+        </div>
+      </div>
+      <div class="skills-group"><b>Frameworks</b>
+        <div class="skills"><span>ASP.NET Core</span><span>ASP.NET Web Forms</span><span>Membership API</span><span>EF
+            Core</span><span>Django</span><span>Django REST</span><span>Web
+            API</span><span>Bootstrap</span><span>HTML5</span><span>CSS3</span><span>Pandas</span><span>NumPy</span>
+        </div>
+      </div>
+      <div class="skills-group"><b>Databases</b>
+        <div class="skills"><span>SQL
+            Server</span><span>PostgreSQL</span><span>MySQL</span><span>Oracle</span><span>Redis</span></div>
+      </div>
+      <div class="skills-group"><b>Cloud &amp; DevOps</b>
+        <div class="skills"><span>Git</span><span>GitHub Actions</span><span>Azure DevOps</span><span>Google
+            Cloud</span><span>IIS</span><span>Linux deployment</span><span>Elasticsearch</span></div>
+      </div>
+      <div class="skills-group"><b>Tools</b>
+        <div class="skills"><span>Visual Studio</span><span>VS
+            Code</span><span>SSMS</span><span>pgAdmin</span><span>ServiceNow</span></div>
+      </div>
+      <div class="skills-group"><b>Operational support</b>
+        <div class="skills"><span>SOPs</span><span>Runbooks</span><span>Error notifications</span><span>Workflow
+            automation</span><span>JWT auth</span><span>Stored procedures</span></div>
+      </div>
+      <h2>Education</h2>
+      <ul>
+        <li><strong>B.Tech, Computer Science and Engineering</strong><br>Malla Reddy Engineering College for Women,
+          Hyderabad<br>Aug 2019 – May 2023<br>CGPA: 8.65/10</li>
+      </ul>
+      <h2>Certifications</h2>
+      <ul>
+        <li>Microsoft Getting Started with ASP.NET Core (Coursera)</li>
+        <li>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</li>
+        <li>Microsoft Power BI Data Analyst Associate (PL-300)</li>
+        <li>Advanced English Proficiency – Pearson MePro Level 10</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h1>Amulya Amarlapudi</h1>
+      <p class="role">.NET Developer</p>
+
+      <h2>Summary</h2>
+      <p>.NET Application Developer with 3+ years of experience building and supporting enterprise web applications
+        using C#, ASP.NET Core, Entity Framework, JavaScript, SQL Server and PostgreSQL, with experience in Python
+        alongside .NET. Experienced in maintaining legacy government platforms across ASP.NET Web Forms and Django REST,
+        with deployments on both IIS and Linux. Skilled in LLD-driven development, performance optimization, debugging
+        and Agile delivery, with a strong focus on clean code, database efficiency and production support.</p>
+
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="head">
+          <h3>Sr. Backend Developer</h3><span class="when">April 2026 – Present</span>
+        </div>
+        <p class="org">Uzvis Services · Vijayawada, India</p>
+        <ul>
+          <li>Maintained a legacy ASP.NET Web Forms app and a Django REST API for government workflows.</li>
+          <li>Built a Locked Users admin module with stored-procedure listing, pagination, search and account unlock.
+          </li>
+          <li>Diagnosed authorization issues across both stacks, tracing JWT errors, auth layers and role mappings.</li>
+          <li>Replaced hardcoded business logic with data-driven approaches, reducing deployments and improving
+            maintainability.</li>
+          <li>Resolved environment and config gaps across SQL Server, PostgreSQL, Redis and Elasticsearch environments.
+          </li>
+          <li>Deployed and maintained apps on both IIS (Windows) and Linux servers using Git.</li>
+          <li>Currently developing and enhancing features for OneERP Power, an ERP solution designed to replace legacy
+            SAP workflows for electricity utilities, working across the React frontend and FastAPI backend.</li>
+          <li>Built backend form definitions and frontend screens for Extended Warehouse Management (EWM).</li>
+          <li>Delivered changes through Git feature branches, peer code review and automated CI on a shared product
+            codebase.</li>
+        </ul>
+        <div class="tags"><span>C#</span><span>SQL
+            Server</span><span>Django</span><span>PostgreSQL</span><span>Redis</span><span>Elasticsearch</span><span>IIS</span><span>Linux</span><span>Git</span>
+        </div>
+      </div>
+      <div class="job">
+        <div class="head">
+          <h3>Packaged App Development Associate</h3><span class="when">Aug 2023 – Feb 2026</span>
+        </div>
+        <p class="org">Accenture · Hyderabad, India</p>
+        <ul>
+          <li>Contributed to project planning, estimation and risk evaluation across the SDLC.</li>
+          <li>Developed and enhanced backend components using C#/.NET and designed web modules with ASP.NET.</li>
+          <li>Optimized SQL Server stored procedures, functions and queries to improve performance.</li>
+          <li>Conducted unit and functional testing, validated QA/TEST environments and resolved production issues.</li>
+          <li>Fixed vulnerabilities found with SonarQube to maintain code quality and security compliance.</li>
+          <li>Automated workflows, approval processes and error notifications to improve monitoring and efficiency.</li>
+          <li>Worked with Agile teams, updated JIRA/ServiceNow and maintained SOPs and runbooks for incident management.
+          </li>
+          <li>Built responsive web interfaces and reporting components supporting 1,000+ employees.</li>
+        </ul>
+        <div class="tags">
+          <span>ASP.NET</span><span>C#</span><span>SSMS</span><span>SonarQube</span><span>JIRA</span><span>ServiceNow</span>
+        </div>
+      </div>
+
+      <h2>Projects</h2>
+      <div class="proj">
+        <div class="head">
+          <h3>Prediction of Stock Market Trends (ML)</h3>
+        </div>
+        <ul>
+          <li>Built ML/DL models (Linear Regression, Random Forest, LSTM, CNN) to forecast stock trends, reaching 87%
+            prediction accuracy.</li>
+          <li>Used Pandas, NumPy, Scikit-Learn, TensorFlow and Keras for preprocessing and training, with
+            Matplotlib/Seaborn for visualization.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>TensorFlow</span><span>Keras</span><span>Scikit-Learn</span></div>
+      </div>
+      <div class="proj">
+        <div class="head">
+          <h3>Educational Certificate Validation (Blockchain)</h3>
+        </div>
+        <ul>
+          <li>Designed a blockchain solution using SHA-256 hashing and Ethereum smart contracts to prevent certificate
+            forgery, reaching 95% validation accuracy.</li>
+          <li>Integrated Python, Solidity, Web3.js and IPFS for decentralized storage and transparent certificate
+            verification.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Solidity</span><span>Web3.js</span><span>IPFS</span></div>
+      </div>
+      <div class="proj">
+        <div class="head">
+          <h3>Telecom Customer Churn Analysis</h3>
+        </div>
+        <ul>
+          <li>Analyzed 7,000+ customer records with Python and SQL, using feature engineering and statistical modeling
+            to reach 82% churn prediction accuracy.</li>
+          <li>Built interactive Power BI dashboards with DAX to highlight high-risk segments and support targeted
+            retention strategies.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>SQL</span><span>Power BI</span></div>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>
